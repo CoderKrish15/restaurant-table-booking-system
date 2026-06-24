@@ -63,13 +63,42 @@ The system follows a full-stack architecture where the React frontend communicat
 ## 🏗️ System Architecture
 
 ```text
-React Frontend
-      │
-      ▼
-Express.js REST API
-      │
-      ▼
-MySQL Database
+                            ┌─────────────┐
+                            │    User     │
+                            └──────┬──────┘
+                                   │
+                                   ▼
+┌───────────────────────────────────────────────────┐
+│                   Frontend Layer                  │
+│                                                   │
+│ React.js + Vite                                   │
+│ • BookingForm                                     │
+│ • BookingTable                                    │
+│ • AddModal                                        │
+│ • EditModal                                       │
+│ • DeleteModal                                     │
+│ • Toast Notifications                             │
+└───────────────────────┬───────────────────────────┘
+                        │ HTTP Requests (CRUD)
+                        ▼
+┌───────────────────────────────────────────────────┐
+│                    Backend Layer                  │
+│                                                   │
+│ Node.js + Express.js                              │
+│ • REST API Endpoints                              │
+│ • Route Management                                │
+│ • Database Connectivity                           │
+└───────────────────────┬───────────────────────────┘
+                        │ SQL Queries
+                        ▼
+┌───────────────────────────────────────────────────┐
+│                    Database Layer                 │
+│                                                   │
+│ MySQL (rtbs_db)                                   │
+│ • Reservation Records                             │
+│ • Customer Details                                │
+│ • Booking Information                             │
+└───────────────────────────────────────────────────┘
 ```
 
 ---
